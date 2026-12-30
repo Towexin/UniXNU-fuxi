@@ -1,0 +1,23 @@
+name: runner-probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo linux-ok
+  mac26:
+    runs-on: macos-26
+    steps:
+      - run: |
+          sw_vers
+          ls -d /Applications/Xcode_26.6.app || echo "no Xcode_26.6"
+          xcodebuild -version || true
+  mac15:
+    runs-on: macos-15
+    steps:
+      - run: |
+          sw_vers
+          xcodebuild -version || true
